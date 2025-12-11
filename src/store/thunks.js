@@ -32,6 +32,46 @@ export const fetchCampusThunk = (id) => async (dispatch) => {  // The THUNK
   }
 };
 
+// Add Campus
+// THUNK CREATOR:
+export const addCampusThunk = (campus) => async (dispatch) => {
+  try {
+    // API "post" call to add "campus" object's data to database
+    let res = await axios.post(`/api/campuses`, campus);
+    // Dispatch action to add new campus to state
+    dispatch(ac.addCampus(res.data));
+    return res.data;
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+// Delete Campus
+// THUNK CREATOR:
+export const deleteCampusThunk = (campusId) => async (dispatch) => {
+  try {
+    // API "delete" call to delete campus (based on "campusId") from database
+    await axios.delete(`/api/campuses/${campusId}`);
+    // Delete successful so change state with dispatch
+    dispatch(ac.deleteCampus(campusId));
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+// Edit Campus
+// THUNK CREATOR:
+export const editCampusThunk = (campus) => async (dispatch) => {
+  try {
+    // API "put" call to update campus (based on "id" and "campus" object's data) in database
+    let res = await axios.put(`/api/campuses/${campus.id}`, campus);
+    // Update successful so change state with dispatch
+    dispatch(ac.editCampus(res.data));
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 // All Students
 // THUNK CREATOR:
 export const fetchAllStudentsThunk = () => async (dispatch) => {  // The THUNK

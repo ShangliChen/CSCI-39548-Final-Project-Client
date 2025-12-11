@@ -17,6 +17,13 @@ const StudentView = (props) => {
   const hasCampus = !!student.campus;
   const selectedCampusId = hasCampus ? student.campus.id : "";
 
+  if (!student || !student.id) {
+    return <div>Loading student...</div>;
+  }
+
+  const fullName = `${student.firstname} ${student.lastname}`;
+  const hasCampus = !!student.campus;
+
   // Render a single Student view 
   return (
     <div>
