@@ -18,11 +18,24 @@ import {
 import { CampusView } from "../views";
 
 class CampusContainer extends Component {
+  state = {
+    loading: true,
+    error: null,
+  };
+
   // Get the specific campus data from back-end database
-  componentDidMount() {
+  async componentDidMount() {
     const campusId = this.props.match.params.id;
-    this.props.fetchCampus(campusId);
-    this.props.fetchAllStudents();
+    this.setState({ loading: true, error: null });
+    try {
+      await Promise.all([
+        this.props.fetchCampus(campusId),
+        this.props.fetchAllStudents()
+      ]);
+    } catch (err) {
+      this.setState({ error: "Failed to load campus." });
+    }
+    this.setState({ loading: false });
   }
 
   handleUpdateStudentCampus = async (studentId, campusId) => {
@@ -37,21 +50,31 @@ class CampusContainer extends Component {
   handleDeleteCampus = async () => {
     const campusId = this.props.campus.id;
     if (!campusId) return;
-    await this.props.deleteCampus(campusId);
-    this.props.history.push('/campuses');
+    try {
+      await this.props.deleteCampus(campusId);
+      this.props.history.push('/campuses');
+    } catch (err) {
+      this.setState({ error: "Failed to delete campus." });
+    }
   };
 
   // Render a Campus view by passing campus data as props to the corresponding View component
   render() {
+    const { loading, error } = this.state;
+
     return (
       <div>
         <Header />
-        <CampusView 
-          campus={this.props.campus}
-          allStudents={this.props.allStudents}
-          updateStudentCampus={this.handleUpdateStudentCampus}
-          onDelete={this.handleDeleteCampus}
-        />
+        {loading && <p>Loading campus...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {!loading && !error && (
+          <CampusView 
+            campus={this.props.campus}
+            allStudents={this.props.allStudents}
+            updateStudentCampus={this.handleUpdateStudentCampus}
+            onDelete={this.handleDeleteCampus}
+          />
+        )}
       </div>
     );
   }

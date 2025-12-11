@@ -17,18 +17,35 @@ import {
 import { StudentView } from "../views";
 
 class StudentContainer extends Component {
+  state = {
+    loading: true,
+    error: null,
+  };
+
   // Get student data from back-end database
-  componentDidMount() {
+  async componentDidMount() {
     const studentId = this.props.match.params.id;
-    this.props.fetchStudent(studentId);
-    this.props.fetchAllCampuses();
+    this.setState({ loading: true, error: null });
+    try {
+      await Promise.all([
+        this.props.fetchStudent(studentId),
+        this.props.fetchAllCampuses()
+      ]);
+    } catch (err) {
+      this.setState({ error: "Failed to load student." });
+    }
+    this.setState({ loading: false });
   }
 
   handleDeleteStudent = async () => {
     const studentId = this.props.student.id;
     if (!studentId) return;
-    await this.props.deleteStudent(studentId);
-    this.props.history.push('/students');
+    try {
+      await this.props.deleteStudent(studentId);
+      this.props.history.push('/students');
+    } catch (err) {
+      this.setState({ error: "Failed to delete student." });
+    }
   };
 
   handleChangeCampus = async (campusId) => {
@@ -38,21 +55,31 @@ class StudentContainer extends Component {
       id: studentId,
       campusId: campusId || null,
     };
-    await this.props.editStudent(payload);
-    this.props.fetchStudent(studentId);
+    try {
+      await this.props.editStudent(payload);
+      this.props.fetchStudent(studentId);
+    } catch (err) {
+      this.setState({ error: "Failed to update student's campus." });
+    }
   };
 
   // Render Student view by passing student data as props to the corresponding View component
   render() {
+    const { loading, error } = this.state;
+
     return (
       <div>
         <Header />
-        <StudentView 
-          student={this.props.student}
-          campuses={this.props.allCampuses}
-          onDelete={this.handleDeleteStudent}
-          onChangeCampus={this.handleChangeCampus}
-        />
+        {loading && <p>Loading student...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {!loading && !error && (
+          <StudentView 
+            student={this.props.student}
+            campuses={this.props.allCampuses}
+            onDelete={this.handleDeleteStudent}
+            onChangeCampus={this.handleChangeCampus}
+          />
+        )}
       </div>
     );
   }
