@@ -20,10 +20,26 @@ class NewStudentContainer extends Component {
     this.state = {
       firstname: "", 
       lastname: "", 
+      email: "",
+      imageUrl: "",
+      gpa: "",
       campusId: null, 
+      errors: {},
       redirect: false, 
       redirectId: null
     };
+  }
+
+  componentDidMount() {
+    // Pre-select campusId if provided as query parameter
+    const search = this.props.location ? this.props.location.search : "";
+    if (search) {
+      const params = new URLSearchParams(search);
+      const campusId = params.get("campusId");
+      if (campusId) {
+        this.setState({ campusId });
+      }
+    }
   }
 
   // Capture input data when it is entered
@@ -33,13 +49,46 @@ class NewStudentContainer extends Component {
     });
   }
 
+  validate = () => {
+    const errors = {};
+    if (!this.state.firstname.trim()) {
+      errors.firstname = "First name is required";
+    }
+    if (!this.state.lastname.trim()) {
+      errors.lastname = "Last name is required";
+    }
+    if (!this.state.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(this.state.email)) {
+      errors.email = "Email is invalid";
+    }
+    if (this.state.gpa !== "" && this.state.gpa !== null) {
+      const gpaVal = parseFloat(this.state.gpa);
+      if (isNaN(gpaVal) || gpaVal < 0 || gpaVal > 4) {
+        errors.gpa = "GPA must be between 0.0 and 4.0";
+      }
+    }
+    return errors;
+  }
+
   // Take action after user click the submit button
   handleSubmit = async event => {
     event.preventDefault();  // Prevent browser reload/refresh after submit.
 
+    const errors = this.validate();
+    if (Object.keys(errors).length > 0) {
+      this.setState({ errors });
+      return;
+    }
+
+    const gpaVal = this.state.gpa === "" ? null : parseFloat(this.state.gpa);
+
     let student = {
         firstname: this.state.firstname,
         lastname: this.state.lastname,
+        email: this.state.email,
+        imageUrl: this.state.imageUrl,
+        gpa: gpaVal,
         campusId: this.state.campusId
     };
     
@@ -50,7 +99,11 @@ class NewStudentContainer extends Component {
     this.setState({
       firstname: "", 
       lastname: "", 
+      email: "",
+      imageUrl: "",
+      gpa: "",
       campusId: null, 
+      errors: {},
       redirect: true, 
       redirectId: newStudent.id
     });
@@ -74,7 +127,9 @@ class NewStudentContainer extends Component {
         <Header />
         <NewStudentView 
           handleChange = {this.handleChange} 
-          handleSubmit={this.handleSubmit}      
+          handleSubmit={this.handleSubmit}
+          errors={this.state.errors}
+          campusId={this.state.campusId}      
         />
       </div>          
     );
