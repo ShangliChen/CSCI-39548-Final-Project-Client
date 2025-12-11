@@ -26,7 +26,7 @@ const useStyles = makeStyles(() => ({
 }));
 
 const EditStudentView = (props) => {
-  const { student, handleChange, handleSubmit } = props;
+  const { student, handleChange, handleSubmit, errors = {} } = props;
   const classes = useStyles();
 
   if (!student || !student.id) {
@@ -52,6 +52,7 @@ const EditStudentView = (props) => {
               defaultValue={student.firstname}
               onChange={(e) => handleChange(e)}
             />
+            {errors.firstname && <div style={{ color: 'red' }}>{errors.firstname}</div>}
             <br/>
             <br/>
 
@@ -62,6 +63,42 @@ const EditStudentView = (props) => {
               defaultValue={student.lastname}
               onChange={(e) => handleChange(e)}
             />
+            {errors.lastname && <div style={{ color: 'red' }}>{errors.lastname}</div>}
+            <br/>
+            <br/>
+
+            <label style={{color:'#11153e', fontWeight: 'bold'}}>Email: </label>
+            <input
+              type="email"
+              name="email"
+              defaultValue={student.email}
+              onChange={(e) => handleChange(e)}
+            />
+            {errors.email && <div style={{ color: 'red' }}>{errors.email}</div>}
+            <br/>
+            <br/>
+
+            <label style={{color:'#11153e', fontWeight: 'bold'}}>Image URL: </label>
+            <input
+              type="text"
+              name="imageUrl"
+              defaultValue={student.imageUrl}
+              onChange={(e) => handleChange(e)}
+            />
+            <br/>
+            <br/>
+
+            <label style={{color:'#11153e', fontWeight: 'bold'}}>GPA: </label>
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              max="4"
+              name="gpa"
+              defaultValue={student.gpa}
+              onChange={(e) => handleChange(e)}
+            />
+            {errors.gpa && <div style={{ color: 'red' }}>{errors.gpa}</div>}
             <br/>
             <br/>
 
@@ -88,4 +125,3 @@ const EditStudentView = (props) => {
 }
 
 export default EditStudentView;
-

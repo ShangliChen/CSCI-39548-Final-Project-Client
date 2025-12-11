@@ -18,20 +18,37 @@ import {
 import AllStudentsView from '../views/AllStudentsView';
 
 class AllStudentsContainer extends Component {
+  state = {
+    loading: true,
+    error: null,
+  };
+
   // Get all students data from back-end database
-  componentDidMount() {
-    this.props.fetchAllStudents();
+  async componentDidMount() {
+    this.setState({ loading: true, error: null });
+    try {
+      await this.props.fetchAllStudents();
+    } catch (err) {
+      this.setState({ error: "Failed to load students." });
+    }
+    this.setState({ loading: false });
   }
 
   // Render All Students view by passing all students data as props to the corresponding View component
   render(){
+    const { loading, error } = this.state;
+
     return(
       <div>
         <Header />
-        <AllStudentsView 
-          students={this.props.allStudents}
-          deleteStudent={this.props.deleteStudent}   
-        />
+        {loading && <p>Loading students...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {!loading && !error && (
+          <AllStudentsView 
+            students={this.props.allStudents}
+            deleteStudent={this.props.deleteStudent}   
+          />
+        )}
       </div>
     )
   }

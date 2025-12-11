@@ -44,9 +44,17 @@ class NewStudentContainer extends Component {
 
   // Capture input data when it is entered
   handleChange = event => {
-    this.setState({
-      [event.target.name]: event.target.value
-    });
+    const { name, value } = event.target;
+    this.setState(
+      prevState => ({
+        ...prevState,
+        [name]: value
+      }),
+      () => {
+        const errors = this.validate();
+        this.setState({ errors });
+      }
+    );
   }
 
   validate = () => {

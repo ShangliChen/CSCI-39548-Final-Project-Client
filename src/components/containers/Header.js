@@ -67,8 +67,20 @@ const Header = () => {
           </Link>
 
           <Link className={classes.links} to={'/students'} >
-            <Button variant="contained" color="primary">
+            <Button variant="contained" color="primary" style={{marginRight: '10px'}}>
               All Students
+            </Button>
+          </Link>
+
+          <Link className={classes.links} to={'/newcampus'} >
+            <Button variant="contained" color="secondary" style={{marginRight: '10px'}}>
+              Add Campus
+            </Button>
+          </Link>
+
+          <Link className={classes.links} to={'/newstudent'} >
+            <Button variant="contained" color="secondary">
+              Add Student
             </Button>
           </Link>
         </Toolbar>

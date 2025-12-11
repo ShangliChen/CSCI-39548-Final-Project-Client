@@ -13,21 +13,37 @@ import { fetchAllCampusesThunk, deleteCampusThunk } from "../../store/thunks";
 import { AllCampusesView } from "../views";
 
 class AllCampusesContainer extends Component {
+  state = {
+    loading: true,
+    error: null,
+  };
+
   // Get all campuses data from back-end database
-  componentDidMount() {
-    console.log(this.props);
-    this.props.fetchAllCampuses();
+  async componentDidMount() {
+    this.setState({ loading: true, error: null });
+    try {
+      await this.props.fetchAllCampuses();
+    } catch (err) {
+      this.setState({ error: "Failed to load campuses." });
+    }
+    this.setState({ loading: false });
   }
 
   // Render All Campuses view by passing all campuses data as props to the corresponding View component
   render() {
+    const { loading, error } = this.state;
+
     return (
       <div>
         <Header />
-        <AllCampusesView
-          allCampuses={this.props.allCampuses}
-          deleteCampus={this.props.deleteCampus}
-        />
+        {loading && <p>Loading campuses...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {!loading && !error && (
+          <AllCampusesView
+            allCampuses={this.props.allCampuses}
+            deleteCampus={this.props.deleteCampus}
+          />
+        )}
       </div>
     );
   }

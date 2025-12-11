@@ -17,6 +17,7 @@ export const fetchAllCampusesThunk = () => async (dispatch) => {  // The THUNK
     dispatch(ac.fetchAllCampuses(res.data));
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -29,6 +30,7 @@ export const fetchCampusThunk = (id) => async (dispatch) => {  // The THUNK
     dispatch(ac.fetchCampus(res.data));
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -43,6 +45,7 @@ export const addCampusThunk = (campus) => async (dispatch) => {
     return res.data;
   } catch (err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -56,6 +59,7 @@ export const deleteCampusThunk = (campusId) => async (dispatch) => {
     dispatch(ac.deleteCampus(campusId));
   } catch (err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -69,6 +73,7 @@ export const editCampusThunk = (campus) => async (dispatch) => {
     dispatch(ac.editCampus(res.data));
   } catch (err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -83,6 +88,7 @@ export const fetchAllStudentsThunk = () => async (dispatch) => {  // The THUNK
     dispatch(ac.fetchAllStudents(res.data));  
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -98,6 +104,7 @@ export const addStudentThunk = (student) => async (dispatch) => {  // The THUNK
     return res.data;
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -111,6 +118,7 @@ export const deleteStudentThunk = studentId => async dispatch => {  // The THUNK
     dispatch(ac.deleteStudent(studentId));
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -124,6 +132,7 @@ export const editStudentThunk = student => async dispatch => {  // The THUNK
     dispatch(ac.editStudent(res.data));
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
 
@@ -138,5 +147,6 @@ export const fetchStudentThunk = id => async dispatch => {  // The THUNK
     dispatch(ac.fetchStudent(res.data));
   } catch(err) {
     console.error(err);
+    throw err;
   }
 };
