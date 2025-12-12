@@ -102,5 +102,3 @@ const mapDispatch = (dispatch) => {
 };
 
 export default connect(null, mapDispatch)(NewCampusContainer);
-*** End Patch
-```>*** End Patch
