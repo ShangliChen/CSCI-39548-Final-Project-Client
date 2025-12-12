@@ -77,4 +77,3 @@ const NewCampusView = (props) => {
 }
 
 export default NewCampusView;
-*** End Patch```
