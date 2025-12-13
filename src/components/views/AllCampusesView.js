@@ -6,6 +6,7 @@ It constructs a React component to display all campuses.
 ================================================== */
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
+import NoImage from "../../assets/no-image.jpg";
 
 const AllCampusesView = (props) => {
   const { allCampuses, deleteCampus } = props;
@@ -27,30 +28,41 @@ const AllCampusesView = (props) => {
     <div>
       <h1>All Campuses</h1>
 
-      {allCampuses.map((campus) => (
-        <div key={campus.id}>
-          <Link to={`/campus/${campus.id}`}>
-            <h2>{campus.name}</h2>
-          </Link>
-          <h4>campus id: {campus.id}</h4>
-          {campus.imageUrl && (
+      {allCampuses.map((campus) => {
+        const imgSrc =
+          campus.imageUrl && campus.imageUrl.trim() !== ""
+            ? campus.imageUrl
+            : NoImage;
+
+        return (
+          <div key={campus.id}>
+            <Link to={`/campus/${campus.id}`}>
+              <h2>{campus.name}</h2>
+            </Link>
+            <h4>campus id: {campus.id}</h4>
+
             <img
-              src={campus.imageUrl}
+              src={imgSrc}
               alt={campus.name}
               style={{ maxWidth: "300px", height: "auto" }}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = NoImage;
+              }}
             />
-          )}
-          <p>{campus.address}</p>
-          <p>{campus.description}</p>
-          <button onClick={() => deleteCampus(campus.id)}>Delete</button>
-          <hr/>
-        </div>
-      ))}
-      <br/>
+
+            <p>{campus.address}</p>
+            <p>{campus.description}</p>
+            <button onClick={() => deleteCampus(campus.id)}>Delete</button>
+            <hr />
+          </div>
+        );
+      })}
+      <br />
       <Link to="/newcampus">
         <button>Add New Campus</button>
       </Link>
-      <br/><br/>
+      <br /><br />
     </div>
   );
 };
