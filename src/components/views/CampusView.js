@@ -6,6 +6,7 @@ It constructs a React component to display a single campus and its students (if 
 ================================================== */
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import NoImage from "../../assets/no-image.jpg";
 
 // Take in props data to construct the component
 const CampusView = (props) => {
@@ -33,17 +34,26 @@ const CampusView = (props) => {
     setSelectedStudentId("");
   };
 
+  // Always show an image (use default placeholder if missing/empty)
+  const imgSrc =
+    campus.imageUrl && campus.imageUrl.trim() !== "" ? campus.imageUrl : NoImage;
+
   // Render a single Campus view with list of its students
   return (
     <div>
       <h1>{campus.name}</h1>
-      {campus.imageUrl && (
-        <img
-          src={campus.imageUrl}
-          alt={campus.name}
-          style={{ maxWidth: "400px", height: "auto" }}
-        />
-      )}
+
+      <img
+        src={imgSrc}
+        alt={campus.name}
+        style={{ maxWidth: "400px", height: "auto" }}
+        onError={(e) => {
+          // If the provided URL is broken, fallback to default image
+          e.target.onerror = null;
+          e.target.src = NoImage;
+        }}
+      />
+
       <p>{campus.address}</p>
       <p>{campus.description}</p>
 

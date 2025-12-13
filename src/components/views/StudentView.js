@@ -5,6 +5,7 @@ The Views component is responsible for rendering web page with data provided by 
 It constructs a React component to display the single student view page.
 ================================================== */
 import { Link } from "react-router-dom";
+import NoImage from "../../assets/no-image.jpg";
 
 const StudentView = (props) => {
   const { student, campuses, onDelete, onChangeCampus } = props;
@@ -17,18 +18,27 @@ const StudentView = (props) => {
   const hasCampus = !!student.campus;
   const selectedCampusId = hasCampus ? student.campus.id : "";
 
-  // Render a single Student view 
+  // Always show an image (use default placeholder if missing/empty)
+  const imgSrc =
+    student.imageUrl && student.imageUrl.trim() !== ""
+      ? student.imageUrl
+      : NoImage;
+
+  // Render a single Student view
   return (
     <div>
       <h1>{fullName}</h1>
 
-      {student.imageUrl && (
-        <img
-          src={student.imageUrl}
-          alt={fullName}
-          style={{ maxWidth: "250px", height: "auto" }}
-        />
-      )}
+      <img
+        src={imgSrc}
+        alt={fullName}
+        style={{ maxWidth: "250px", height: "auto" }}
+        onError={(e) => {
+          // If the provided URL is broken, fallback to default image
+          e.target.onerror = null;
+          e.target.src = NoImage;
+        }}
+      />
 
       <p>Email: {student.email}</p>
       <p>
@@ -39,9 +49,7 @@ const StudentView = (props) => {
       {hasCampus ? (
         <h3>
           Enrolled at:{" "}
-          <Link to={`/campus/${student.campus.id}`}>
-            {student.campus.name}
-          </Link>
+          <Link to={`/campus/${student.campus.id}`}>{student.campus.name}</Link>
         </h3>
       ) : (
         <h3>This student is not enrolled at a campus.</h3>
@@ -52,9 +60,7 @@ const StudentView = (props) => {
         <select
           value={selectedCampusId}
           onChange={(e) =>
-            onChangeCampus(
-              e.target.value ? parseInt(e.target.value, 10) : null
-            )
+            onChangeCampus(e.target.value ? parseInt(e.target.value, 10) : null)
           }
         >
           <option value="">No campus</option>
